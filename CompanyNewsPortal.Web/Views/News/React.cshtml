@@ -1,0 +1,29 @@
+@using CompanyNewsPortal.Web.Services
+@inject IViteManifestService ViteManifestService
+
+@{
+    ViewData["Title"] = "News (React)";
+    var assets = ViteManifestService.TryGetEntryAssets("index.html");
+}
+
+<h1>News (React)</h1>
+
+<p><a href="/news">&larr; Back to Razor list</a></p>
+
+@if (assets is null)
+{
+    <p>
+        React build not found. Build the React app so the Vite manifest exists at
+        <code>wwwroot/react/.vite/manifest.json</code>.
+    </p>
+}
+else
+{
+    foreach (var css in assets.CssPaths)
+    {
+        <link rel="stylesheet" href="@css" />
+    }
+
+    <div id="root"></div>
+    <script type="module" src="@assets.ScriptPath"></script>
+}

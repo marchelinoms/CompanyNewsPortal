@@ -1,0 +1,37 @@
+@model NewsIndexViewModel
+
+@{
+    ViewData["Title"] = "News";
+}
+
+<h1>News</h1>
+
+@if (Model.Items.Count == 0)
+{
+    <p>No news found. Add and publish at least 3 News items in Umbraco Backoffice.</p>
+}
+else
+{
+    <ul>
+        @foreach (var item in Model.Items)
+        {
+            <li style="margin-bottom: 12px;">
+                <div>
+                    <a href="/news/@item.Id"><strong>@item.Title</strong></a>
+                </div>
+                <div style="color: #666; font-size: 0.9rem;">
+                    @(item.PublishDate?.ToString("yyyy-MM-dd") ?? "(no publish date)")
+                </div>
+                @if (!string.IsNullOrWhiteSpace(item.Summary))
+                {
+                    <div>@item.Summary</div>
+                }
+            </li>
+        }
+    </ul>
+
+    <hr />
+    <p>
+        <a href="/news-react">Open React page</a>
+    </p>
+}
